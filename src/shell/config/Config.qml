@@ -24,6 +24,7 @@ Singleton {
     property alias lockOnStartup: lockConfig.lockOnStartup
     property alias lockFingerprint: lockConfig.fingerprint
     property alias barHeight: barConfig.height
+    property alias wallpaperMode: wallpaperModeConfig.mode
     property alias wallpaperDir: wallpaperConfig.wallpaperDir
     property alias wallpaperCmd: wallpaperConfig.wallpaperCmd
 

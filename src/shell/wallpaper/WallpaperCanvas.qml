@@ -35,9 +35,15 @@ Item {
     readonly property bool imageShown: WallpaperService.showImage && root.frontImage.status === Image.Ready && (root.frontImage.source == root.target || root.layerOnScreen)
     property real imageOpacity: root.imageShown ? 1 : 0
 
-    // Startup: show only the background until the backend says what to draw and,
-    // in image mode, the image has loaded; then appear without a fade.
-    readonly property bool settled: WallpaperService.known && SigilService.known && (!WallpaperService.showImage || root.targetDone(imageA) || root.targetDone(imageB))
+    readonly property bool ready: WallpaperService.known && (WallpaperService.showImage ? root.targetDone(imageA) || root.targetDone(imageB) : SigilService.known)
+    property bool settled: false
+    onReadyChanged: if (root.ready)
+        root.settled = true
+    Component.onCompleted: {
+        if (root.ready)
+            root.settled = true;
+        root.loadTarget();
+    }
 
     function targetDone(image) {
         return image.source == root.target && (image.status === Image.Ready || image.status === Image.Error);
@@ -58,7 +64,6 @@ Item {
     }
 
     onTargetChanged: root.loadTarget()
-    Component.onCompleted: root.loadTarget()
 
     // Sigil mode keeps the last image loaded, so it can fade straight back in.
     function loadTarget() {

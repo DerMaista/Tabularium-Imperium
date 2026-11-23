@@ -3,6 +3,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
+
+import qs.config
 
 // Mirrors the backend's wallpaper state: blueprint grid with sigil, or an image.
 Singleton {
@@ -49,6 +52,39 @@ Singleton {
         }
         root.known = true;
         root.updated();
+    }
+
+    readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/blueshell"
+
+    FileView {
+        id: modeFile
+
+        path: root.stateDir + "/wallpaper-mode"
+        blockLoading: true
+        printErrors: false
+    }
+
+    FileView {
+        id: imageFile
+
+        path: root.stateDir + "/wallpaper-image"
+        blockLoading: true
+        printErrors: false
+    }
+
+    Component.onCompleted: {
+        if (root.known)
+            return;
+        const stored = modeFile.text().trim();
+        const mode = stored === "image" || stored === "sigil" ? stored : Config.wallpaperMode;
+        const image = imageFile.text().trim();
+        if (mode !== "image" || image.length === 0)
+            return;
+        // A missing or unreadable file just fails to load, and the canvas shows the sigil.
+        root.mode = mode;
+        root.image = image;
+        root.showing = "image";
+        root.known = true;
     }
 
     // No backend (or no wallpaper support): fall back to the sigil defaults.
