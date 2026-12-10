@@ -8,8 +8,9 @@ Chip {
     visible: BrightnessService.available
 
     ChipText {
+        icon: true
         accent: true
-        text: "BRT"
+        text: "󰃟"
     }
 
     ChipText {

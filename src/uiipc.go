@@ -54,6 +54,15 @@ func doNotDisturbCommands() []*cobra.Command {
 	})
 }
 
+func snapCommands() []*cobra.Command {
+	return shellIPCCommands("snap", [][2]string{
+		{"toggle", "Snap the chips to the monitor's top and bottom edges in the running shell, or float them again"},
+		{"on", "Put the chips' outer edges on the monitor's top and bottom edges"},
+		{"off", "Float the chips and frame at a margin from the monitor edges"},
+		{"status", "Print whether snap mode is on"},
+	})
+}
+
 func logoutPanelCommands() []*cobra.Command {
 	return shellIPCCommands("logout", [][2]string{
 		{"toggle", "Open the logout panel in the running shell, or close it"},

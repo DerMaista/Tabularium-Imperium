@@ -1,6 +1,7 @@
 {
     "bar": {
-        "height": 35
+        "height": 35,
+        "snap": true
     },
     "text": {
         "fontfamily": "NerdFont Mono",

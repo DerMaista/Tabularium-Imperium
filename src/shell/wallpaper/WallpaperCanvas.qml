@@ -20,6 +20,15 @@ Item {
     readonly property real uniformMargin: Math.max(Math.min(root.screenw, root.screenh) * 0.01, 15)
     readonly property real strokeWidth: root.uniformMargin / 6
 
+    readonly property real edgeMargin: root.uniformMargin * 1.5
+
+    // Snapped, the chips move up/down only, until their outer edge sits on the
+    // monitor's top or bottom edge; the frame's top and bottom lines follow
+    // them through their middle, as unsnapped. Without chips nothing moves.
+    readonly property bool snapped: SnapService.snapped && root.showChips
+    property real chipsTopExtent: 0
+    property real chipsBottomExtent: 0
+
     property real topheight: 0
 
     // Two image buffers: the new wallpaper loads hidden and fades in over the current one, never dropping to the sigil.
@@ -168,7 +177,10 @@ Item {
         id: frame
 
         anchors.fill: parent
-        anchors.margins: root.uniformMargin * 1.5
+        anchors.leftMargin: root.edgeMargin
+        anchors.rightMargin: root.edgeMargin
+        anchors.topMargin: root.snapped ? (root.chipsTopExtent - root.strokeWidth) / 2 : root.edgeMargin
+        anchors.bottomMargin: root.snapped ? (root.chipsBottomExtent - root.strokeWidth) / 2 : root.edgeMargin
 
         color: "transparent"
         border.color: Colors.accent
@@ -228,7 +240,10 @@ Item {
         id: chipsLoader
 
         anchors.fill: parent
-        anchors.margins: root.uniformMargin * 1.5
+        anchors.leftMargin: root.edgeMargin
+        anchors.rightMargin: root.edgeMargin
+        anchors.topMargin: root.snapped ? 0 : root.edgeMargin
+        anchors.bottomMargin: root.snapped ? 0 : root.edgeMargin
 
         active: root.showChips
         sourceComponent: chipsComponent
@@ -244,7 +259,13 @@ Item {
             enabled: root.interactive
 
             onTopheightChanged: root.topheight = chips.topheight
-            Component.onCompleted: root.topheight = chips.topheight
+            onTopExtentChanged: root.chipsTopExtent = chips.topExtent
+            onBottomExtentChanged: root.chipsBottomExtent = chips.bottomExtent
+            Component.onCompleted: {
+                root.topheight = chips.topheight;
+                root.chipsTopExtent = chips.topExtent;
+                root.chipsBottomExtent = chips.bottomExtent;
+            }
         }
     }
 }

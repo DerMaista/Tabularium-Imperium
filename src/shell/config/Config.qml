@@ -24,6 +24,7 @@ Singleton {
     property alias lockOnStartup: lockConfig.lockOnStartup
     property alias lockFingerprint: lockConfig.fingerprint
     property alias barHeight: barConfig.height
+    property alias barSnap: barConfig.snap
     property alias wallpaperMode: wallpaperModeConfig.mode
     property alias wallpaperDir: wallpaperConfig.wallpaperDir
     property alias wallpaperCmd: wallpaperConfig.wallpaperCmd
@@ -108,6 +109,8 @@ Singleton {
                 id: barConfig
 
                 property int height: 35
+                // Chips flush against the monitor's top and bottom edges.
+                property bool snap: true
             }
 
             property JsonObject animation: JsonObject {

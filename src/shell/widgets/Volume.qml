@@ -9,7 +9,14 @@ Chip {
     color: Colors.background
 
     ChipText {
-        text: "VOL"
+        icon: true
+        text: {
+            if (!AudioService.available || AudioService.muted)
+                return "󰖁";
+            if (AudioService.percent >= 66)
+                return "󰕾";
+            return AudioService.percent >= 33 ? "󰖀" : "󰕿";
+        }
         color: Colors.accent
     }
 

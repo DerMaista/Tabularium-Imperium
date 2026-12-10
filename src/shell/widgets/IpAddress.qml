@@ -10,8 +10,9 @@ Chip {
     implicitHeight: root.shown ? root.contentHeight : 0
 
     ChipText {
+        icon: true
         accent: true
-        text: "IP"
+        text: "󰩠"
     }
 
     ChipText {

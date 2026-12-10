@@ -19,26 +19,37 @@ Chip {
     }
 
     ChipText {
+        icon: true
         accent: true
-        text: "CPU"
+        text: "󰻠"
     }
 
     ChipText {
         text: MetricsService.cpuPercent < 0 ? "--" : Math.round(MetricsService.cpuPercent) + "%"
     }
 
+    ChipDivider {
+        chip: root
+    }
+
     ChipText {
+        icon: true
         accent: true
-        text: "• RAM"
+        text: "󰍛"
     }
 
     ChipText {
         text: MetricsService.memPercent < 0 ? "--" : Math.round(MetricsService.memPercent) + "%"
     }
 
+    ChipDivider {
+        chip: root
+    }
+
     ChipText {
+        icon: true
         accent: true
-        text: "• GPU"
+        text: "󰢮"
     }
 
     ChipText {
@@ -46,10 +57,16 @@ Chip {
     }
 
     // Integrated GPUs share system RAM and have no VRAM of their own.
+    ChipDivider {
+        visible: MetricsService.vramPercent >= 0
+        chip: root
+    }
+
     ChipText {
+        icon: true
         visible: MetricsService.vramPercent >= 0
         accent: true
-        text: "• VRAM"
+        text: "󰾲"
     }
 
     ChipText {

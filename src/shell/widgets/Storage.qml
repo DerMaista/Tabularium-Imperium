@@ -9,8 +9,9 @@ Chip {
     }
 
     ChipText {
+        icon: true
         accent: true
-        text: "SDD"
+        text: "󰋊"
     }
 
     ChipText {

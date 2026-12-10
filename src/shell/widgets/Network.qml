@@ -8,8 +8,13 @@ Chip {
     implicitHeight: NetworkService.available ? root.contentHeight : 0
 
     ChipText {
+        icon: true
         accent: true
-        text: "NET"
+        text: {
+            if (!NetworkService.connected)
+                return "󰌙";
+            return NetworkService.type === "wifi" ? "󰖩" : "󰈀";
+        }
     }
 
     ChipText {

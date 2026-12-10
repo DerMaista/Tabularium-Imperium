@@ -2,6 +2,8 @@
 import Quickshell
 import Quickshell.Wayland
 
+import qs.services
+
 PanelWindow {
     id: border
 
@@ -12,7 +14,8 @@ PanelWindow {
     property real uniformMargin: Math.max(Math.min(screenw, screenh) * 0.01, 15 )
     property real strokeWidth: uniformMargin / 6
 
-    implicitHeight: topheight + uniformMargin / 2
+    // Snapped, the exclusive zone ends exactly at the chips' bottom edge.
+    implicitHeight: SnapService.snapped ? topheight : topheight + uniformMargin / 2
 
 
     anchors {

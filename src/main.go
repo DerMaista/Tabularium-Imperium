@@ -89,6 +89,7 @@ func main() {
 	root.AddCommand(logoutCommand())
 	root.AddCommand(notificationsCommand())
 	root.AddCommand(dndCommand())
+	root.AddCommand(snapCommand())
 	root.AddCommand(lockCommand())
 	root.AddCommand(sigilCommand())
 	root.AddCommand(wallpaperCommand())
@@ -164,6 +165,24 @@ func dndCommand() *cobra.Command {
 	}
 
 	cmd.AddCommand(doNotDisturbCommands()...)
+
+	return cmd
+}
+
+func snapCommand() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "snap",
+		Short: "Snap the chips to the monitor's top and bottom edges",
+		Long: "In snap mode the running shell moves the chips up and down until their\n" +
+			"outer edges sit on the monitor's top and bottom edges, with no gap; the\n" +
+			"frame's top and bottom lines follow them through their middle. The\n" +
+			"bar.snap config key sets the mode the shell starts in.",
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			return cmd.Help()
+		},
+	}
+
+	cmd.AddCommand(snapCommands()...)
 
 	return cmd
 }

@@ -187,6 +187,29 @@ ShellRoot {
     }
 
     IpcHandler {
+        target: "snap"
+
+        function toggle(): string {
+            SnapService.toggle();
+            return SnapService.snapped ? "SNAP_ON" : "SNAP_OFF";
+        }
+
+        function on(): string {
+            SnapService.set(true);
+            return "SNAP_ON";
+        }
+
+        function off(): string {
+            SnapService.set(false);
+            return "SNAP_OFF";
+        }
+
+        function status(): string {
+            return SnapService.snapped ? "SNAP_ON" : "SNAP_OFF";
+        }
+    }
+
+    IpcHandler {
         target: "dnd"
 
         function toggle(): string {
