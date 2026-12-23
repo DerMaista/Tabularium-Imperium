@@ -35,11 +35,16 @@ var shellApp = shellapp.New(shellapp.Config{
 	Boot:      bootBackend,
 	PreLaunch: ensureDesktopEntry, // so the xdg portal can resolve qsAppID
 	ExtraEnv:  extraEnv,
-	OnUIExit:  logStartupFailure,
+	OnUIExit:  onUIExit,
 })
 
 func bootBackend(ctx context.Context) (shellapp.Backend, error) {
-	return backend.Boot(ctx)
+	b, err := backend.Boot(ctx)
+	if err != nil {
+		return nil, err
+	}
+	diag.start(ctx, b.Bus())
+	return b, nil
 }
 
 func extraEnv(string) []string {
@@ -53,7 +58,16 @@ func extraEnv(string) []string {
 		env = append(env, "QSG_USE_SIMPLE_ANIMATION_DRIVER=1")
 	}
 
+	if diag.tracing() {
+		env = append(env, "WAYLAND_DEBUG=client")
+	}
+
 	return env
+}
+
+func onUIExit(exitCode int, uptime time.Duration, stderrTail string) {
+	logStartupFailure(exitCode, uptime, stderrTail)
+	diag.onUIExit(exitCode, uptime, stderrTail)
 }
 
 func logStartupFailure(exitCode int, uptime time.Duration, stderrTail string) {

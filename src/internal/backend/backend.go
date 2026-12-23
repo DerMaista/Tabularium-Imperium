@@ -141,6 +141,9 @@ func (b *Backend) SocketPath() string { return b.srv.SocketPath() }
 
 func (b *Backend) Done() <-chan error { return b.done }
 
+// Bus exposes the event bus, so crash diagnostics can record what the backend published.
+func (b *Backend) Bus() *ipc.EventBus { return b.srv.Bus() }
+
 func (b *Backend) Close() {
 	b.cancel()
 	_ = b.srv.Close()

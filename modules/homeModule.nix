@@ -43,6 +43,13 @@ in
     '';
   };
 
+  options.programs.tabularium-imperium.debug.waylandTrace = lib.mkEnableOption ''
+    Wayland protocol tracing for the UI: it runs with `WAYLAND_DEBUG=client`,
+    the daemon keeps the last 50000 trace lines in memory (not in the journal)
+    and writes them to the crash bundle in
+    {file}`$XDG_STATE_HOME/blueshell/crashes` when the UI dies.
+    Costs some CPU while the shell animates'';
+
   config = {
     home.packages = [ blueshell ];
 
@@ -81,6 +88,7 @@ in
           KillMode = "control-group";
           TimeoutStopSec = 5;
           SuccessExitStatus = 143;
+          Environment = lib.optional cfg.debug.waylandTrace "BLUESHELL_WAYLAND_TRACE=1";
         };
         Install.WantedBy = [ "graphical-session.target" ];
       };

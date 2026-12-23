@@ -17,6 +17,26 @@ go build -o blueshell .
 Only one instance runs per `$WAYLAND_DISPLAY`. Use `blueshell restart` or
 `blueshell kill` instead of starting a second one.
 
+## Crash bundles
+
+When the UI exits with anything but a clean stop, the daemon writes a bundle
+to `$XDG_STATE_HOME/blueshell/crashes/<time>/` (the newest 10 are kept) and
+logs its path:
+
+```
+summary.txt        exit code, uptime, UI pid, quickshell log path
+stderr-head.txt    the first 8 KiB of the UI's stderr
+events.log         the last 500 backend events (tags, focus, monitors, lock, ...)
+process.log        UI fds by kind, RSS and threads, every 5 s for 10 minutes
+quickshell.log     the decoded quickshell log (quickshell.qslog is the raw one)
+wayland.log        the last 50000 protocol lines, with BLUESHELL_WAYLAND_TRACE=1
+```
+
+`BLUESHELL_WAYLAND_TRACE=1` (home-manager: `debug.waylandTrace = true`) runs
+the UI with `WAYLAND_DEBUG=client` and keeps the trace in memory instead of
+the journal. It works with `blueshell run`, not with the detached daemon,
+whose UI stderr goes nowhere.
+
 ## Layout
 
 ```
@@ -24,6 +44,7 @@ main.go              CLI entry point
 uiipc.go             subcommands forwarded to the UI via `qs ipc`
 shellembed.go        embeds shell/ and extracts it at startup
 desktopentry.go      writes the desktop entry for the xdg portal
+crashdebug.go        crash bundles and the optional wayland trace
 internal/backend/
   backend.go         server wiring, capabilities, snapshot replay
   metrics.go         CPU, memory, disk and uptime sampling
